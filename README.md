@@ -211,9 +211,8 @@ Keep this terminal open.
 
 Go to the project:
 
-```bash
-cd /c/Users/Gayathri/Documents/Codex/2026-06-09/files-mentioned-by-the-user-1754390483/outputs/SecureRide-AI
-```
+git clone https://github.com/GayathriPalraj-dev/SecureRide-AI.git
+cd SecureRide-AI
 
 ### 3. Backend Setup
 
