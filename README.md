@@ -1,270 +1,321 @@
-# SecureRide AI
+# 🚗 SecureRide AI
 
-SecureRide AI is a responsive online car booking application built with React.js, Node.js, Express.js, and MongoDB. It includes user authentication, car browsing, search and filters, car booking, booking history, user profile management, and an admin dashboard for cars, bookings, and users.
+<p align="center">
 
-## Features
+![React](https://img.shields.io/badge/React-19-blue?logo=react)
+![Node.js](https://img.shields.io/badge/Node.js-Express-green?logo=node.js)
+![MongoDB](https://img.shields.io/badge/MongoDB-Database-green?logo=mongodb)
+![JWT](https://img.shields.io/badge/Auth-JWT-orange)
+![License](https://img.shields.io/badge/License-MIT-blue)
 
-- Responsive mobile-first design
-- Hamburger menu on mobile
-- User registration and login
-- JWT authentication
-- Protected user and admin routes
-- Browse available cars
-- Search and filter cars by brand, price, and type
-- View car details
-- Book a car with pickup and drop-off dates
-- View booking history
-- User profile page
-- Admin add, edit, and delete cars
-- Admin view all bookings
-- Admin manage users
-- MongoDB database integration
-- REST API using Express.js
-- Loading spinner and success/error messages
-- Modern UI using the required color palette
+</p>
 
-## Tech Stack
+A **full-stack MERN Car Booking Platform** built using **React, Node.js, Express.js, and MongoDB**. SecureRide AI enables users to browse cars, make bookings, manage reservations, and provides administrators with tools to manage vehicles, bookings, and users.
 
-- Frontend: React.js, Vite, React Router, Context API, CSS Grid/Flexbox
-- Backend: Node.js, Express.js, MongoDB, Mongoose
-- Authentication: JWT, bcryptjs
-- Security: Helmet, CORS, rate limiting
-- Logging: Winston, Morgan
-- Payment demo: Stripe route with local simulated payment when no Stripe key is configured
+This project demonstrates modern **full-stack software engineering practices**, including authentication, role-based authorization, RESTful APIs, security middleware, and responsive UI development.
 
-## Folder Structure
+---
 
-```text
-SecureRide-AI/
-  backend/
-    config/
-      db.js
-      logger.js
-    middleware/
-      auth.js
-    models/
-      Booking.js
-      Car.js
-      User.js
-    routes/
-      authRoutes.js
-      bookingRoutes.js
-      carRoutes.js
-      paymentRoutes.js
-      userRoutes.js
-    logs/
-    .env.example
-    package.json
-    seed.js
-    server.js
-  frontend/
-    src/
-      components/
-        AdminRoute.jsx
-        CarCard.jsx
-        Message.jsx
-        Navbar.jsx
-        ProtectedRoute.jsx
-        Spinner.jsx
-      context/
-        AuthContext.jsx
-      pages/
-        AdminDashboard.jsx
-        Bookings.jsx
-        CarDetails.jsx
-        Cars.jsx
-        Home.jsx
-        Login.jsx
-        Profile.jsx
-        Register.jsx
-      api.js
-      App.jsx
-      main.jsx
-      styles.css
-    .env.example
-    index.html
-    package.json
+# ✨ Features
+
+### 👤 User Features
+
+- User Registration & Login
+- JWT Authentication
+- Browse Available Cars
+- Search & Filter Cars
+- View Car Details
+- Book a Car
+- Booking History
+- User Profile Management
+
+### 👨‍💼 Admin Features
+
+- Dashboard
+- Manage Cars
+- Manage Users
+- Manage Bookings
+
+### 🔒 Security Features
+
+- JWT Authentication
+- Password Hashing (bcrypt)
+- Helmet Security Headers
+- CORS Protection
+- Rate Limiting
+- Protected Routes
+- Admin Authorization
+
+---
+
+# 🛠️ Tech Stack
+
+## Frontend
+
+- React.js
+- Vite
+- React Router
+- Context API
+- CSS
+
+## Backend
+
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+
+## Security
+
+- JWT
+- bcrypt
+- Helmet
+- CORS
+- Express Rate Limiter
+
+## Logging
+
+- Winston
+- Morgan
+
+---
+
+# 🏗️ System Architecture
+
+```
+React Frontend
+        │
+ REST API (Axios)
+        │
+Express.js Backend
+        │
+ Authentication Middleware
+        │
+Business Logic
+        │
+MongoDB Database
 ```
 
-## Component Breakdown
+---
 
-- `Navbar`: Responsive navigation with mobile hamburger menu
-- `ProtectedRoute`: Restricts pages to logged-in users
-- `AdminRoute`: Restricts pages to admin users
-- `CarCard`: Reusable car listing card
-- `Message`: Success/error/info message component
-- `Spinner`: Loading spinner
-- `AuthContext`: Stores user, token, login, register, and logout state
-- `Home`: Landing page
-- `Cars`: Car browsing page with brand, type, and price filters
-- `CarDetails`: Car detail and booking page
-- `Bookings`: User booking history page
-- `Profile`: User profile page
-- `AdminDashboard`: Admin cars, bookings, and users management
+# 📂 Project Structure
 
-## Backend API Endpoints
-
-### Auth
-
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| POST | `/api/auth/register` | Register user |
-| POST | `/api/auth/login` | Login user/admin |
-| GET | `/api/auth/me` | Get logged-in user |
-
-### Cars
-
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| GET | `/api/cars` | Get available cars |
-| GET | `/api/cars/:id` | Get car details |
-| POST | `/api/cars` | Admin add car |
-| PUT | `/api/cars/:id` | Admin update car |
-| DELETE | `/api/cars/:id` | Admin delete car |
-
-### Bookings
-
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| GET | `/api/bookings/my` | User booking history |
-| GET | `/api/bookings` | Admin view all bookings |
-| POST | `/api/bookings` | Create booking |
-| PATCH | `/api/bookings/:id/cancel` | Cancel own booking |
-
-### Users
-
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| GET | `/api/users` | Admin view users |
-| PATCH | `/api/users/profile` | Update own profile |
-| PATCH | `/api/users/:id/role` | Admin update user role |
-| DELETE | `/api/users/:id` | Admin delete user |
-
-### Payments
-
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| POST | `/api/payments/create-payment-intent` | Create Stripe payment intent or local demo payment |
-
-## MongoDB Schema Design
-
-### User
-
-```js
-{
-  name: String,
-  email: String,
-  password: String,
-  role: "user" | "admin",
-  timestamps: true
-}
+```
+SecureRide-AI
+│
+├── backend
+│   ├── config
+│   ├── middleware
+│   ├── models
+│   ├── routes
+│   ├── .env.example
+│   └── server.js
+│
+├── frontend
+│   ├── src
+│   │   ├── components
+│   │   ├── context
+│   │   ├── pages
+│   │   └── App.jsx
+│   ├── .env.example
+│   └── vite.config.js
+│
+├── README.md
+└── .gitignore
 ```
 
-### Car
+---
 
-```js
-{
-  name: String,
-  brand: String,
-  location: String,
-  type: String,
-  fuelType: String,
-  seats: Number,
-  pricePerDay: Number,
-  imageUrl: String,
-  available: Boolean,
-  timestamps: true
-}
-```
+# 🚀 Getting Started
 
-### Booking
-
-```js
-{
-  user: ObjectId,
-  car: ObjectId,
-  pickupDate: Date,
-  dropoffDate: Date,
-  startDate: Date,
-  endDate: Date,
-  totalAmount: Number,
-  status: "pending" | "confirmed" | "cancelled" | "completed",
-  paymentStatus: "unpaid" | "paid" | "failed" | "refunded",
-  timestamps: true
-}
-```
-
-## Setup Instructions
-
-### 1. Start MongoDB
-
-In Git Bash:
+## Clone Repository
 
 ```bash
-mkdir -p /c/data/db
-mongod
-```
-
-Keep this terminal open.
-
-### 2. Open a New Git Bash Window
-
-Go to the project:
-
 git clone https://github.com/GayathriPalraj-dev/SecureRide-AI.git
 cd SecureRide-AI
+```
 
-### 3. Backend Setup
+---
+
+# 🔐 Environment Setup
+
+## Backend
+
+Create a `.env` file inside the `backend` folder.
+
+Example:
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+STRIPE_SECRET_KEY=your_stripe_secret_key
+CLIENT_URL=http://localhost:5173
+```
+
+## Frontend
+
+Create a `.env` file inside the `frontend` folder.
+
+Example:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+---
+
+# ⚙️ Installation
+
+## Backend
 
 ```bash
 cd backend
 npm install
-cp .env.example .env
 npm run seed
 npm run dev
 ```
 
-Backend URL:
+---
 
-```text
-http://localhost:5000
-```
-
-Admin login:
-
-```text
-Email: admin@secureride.ai
-Password: Admin123!
-```
-
-### 4. Frontend Setup
-
-Open another Git Bash window:
+## Frontend
 
 ```bash
-cd /c/Users/Gayathri/Documents/Codex/2026-06-09/files-mentioned-by-the-user-1754390483/outputs/SecureRide-AI/frontend
+cd frontend
 npm install
-cp .env.example .env
 npm run dev
 ```
 
-Frontend URL:
+---
 
-```text
-http://localhost:5173
+# 🌐 Application URLs
+
+| Service | URL |
+|---------|------|
+| Frontend | http://localhost:5173 |
+| Backend | http://localhost:5000 |
+
+---
+
+# 📸 Screenshots
+
+> Add screenshots here after deployment.
+
+Example:
+
+```
+screenshots/
+    home.png
+    login.png
+    dashboard.png
+    booking.png
 ```
 
-## Important Notes
+---
 
-- Keep MongoDB running while using the app.
-- Keep backend running in one terminal.
-- Keep frontend running in another terminal.
-- If Stripe key is not added, the app uses a simulated local payment flow so bookings can still be confirmed.
-- Do not commit `.env` files to GitHub.
+# 🔑 Demo Credentials
 
-## Required Color Palette
+### Admin
 
-- Primary: `#2563EB`
-- Secondary: `#0F172A`
-- Accent: `#F97316`
-- Background: `#F8FAFC`
+```
+Email:
+admin@secureride.ai
+
+Password:
+Admin123!
+```
+
+---
+
+# 📌 REST API
+
+### Authentication
+
+```
+POST   /api/auth/register
+POST   /api/auth/login
+GET    /api/auth/me
+```
+
+### Cars
+
+```
+GET    /api/cars
+POST   /api/cars
+PUT    /api/cars/:id
+DELETE /api/cars/:id
+```
+
+### Bookings
+
+```
+GET    /api/bookings
+POST   /api/bookings
+PATCH  /api/bookings/:id/cancel
+```
+
+### Users
+
+```
+GET    /api/users
+PATCH  /api/users/profile
+PATCH  /api/users/:id/role
+DELETE /api/users/:id
+```
+
+---
+
+# 🌟 Future Enhancements
+
+- Email Verification
+- Forgot Password
+- Google Authentication
+- Online Payments
+- Booking Notifications
+- Docker Support
+- CI/CD Pipeline
+- Swagger API Documentation
+- Unit Testing
+- Redis Caching
+
+---
+
+# 📈 Future Production Improvements
+
+- Controller-Service Architecture
+- Request Validation
+- Pagination
+- Database Indexing
+- Monitoring & Logging
+- Horizontal Scaling
+- Microservice Migration (if required)
+
+---
+
+# 👩‍💻 Author
+
+**Gayathri Palraj**
+
+- 🎓 BE Computer Science & Engineering
+- 💻 MERN Stack Developer
+- 📍 Chennai, Tamil Nadu
+
+### GitHub
+
+https://github.com/GayathriPalraj-dev
+
+### LinkedIn
+
+https://linkedin.com/in/gayathri-palraj
+
+---
+
+# ⭐ Support
+
+If you found this project useful, please consider giving it a ⭐ on GitHub.
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
