@@ -42,7 +42,8 @@ const port = process.env.PORT || 5000;
 connectDB()
   .then(() => {
     app.listen(port, () => {
-      console.log(`Backend running on http://localhost:${port}`);
+      //console.log(`Backend running on http://localhost:${port}`);
+      console.log(`🚀 SecureRide AI Backend running on port ${port}`);
     });
   })
   .catch((error) => {
